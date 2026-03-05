@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc:*)",
+      "WebFetch(domain:saju-kid.com)",
+      "Bash(node:*)",
+      "WebFetch(domain:www.sajumania.com)",
+      "WebSearch",
+      "WebFetch(domain:guide.8-codes.com)",
+      "WebFetch(domain:namu.wiki)",
+      "Bash(npm run:*)",
+      "Bash(ls:*)"
+    ]
+  }
+}
