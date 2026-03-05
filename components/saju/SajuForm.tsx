@@ -7,6 +7,21 @@ import { lunarToSolar } from '@/lib/manseryok/lunarConverter';
 
 const RELATIONS: RelationType[] = ['본인', '가족', '친구', '연인', '배우자', '자녀', '기타'];
 
+const HOUR_BUTTONS = [
+  { hanja: '子', korean: '자시', range: '00~02', time: '00:00' },
+  { hanja: '丑', korean: '축시', range: '02~04', time: '02:00' },
+  { hanja: '寅', korean: '인시', range: '04~06', time: '04:00' },
+  { hanja: '卯', korean: '묘시', range: '06~08', time: '06:00' },
+  { hanja: '辰', korean: '진시', range: '08~10', time: '08:00' },
+  { hanja: '巳', korean: '사시', range: '10~12', time: '10:00' },
+  { hanja: '午', korean: '오시', range: '12~14', time: '12:00' },
+  { hanja: '未', korean: '미시', range: '14~16', time: '14:00' },
+  { hanja: '申', korean: '신시', range: '16~18', time: '16:00' },
+  { hanja: '酉', korean: '유시', range: '18~20', time: '18:00' },
+  { hanja: '戌', korean: '술시', range: '20~22', time: '20:00' },
+  { hanja: '亥', korean: '해시', range: '22~24', time: '22:00' },
+];
+
 interface SajuFormProps {
   onSave: () => void;
   onCancel: () => void;
@@ -42,7 +57,7 @@ export function SajuForm({ onSave, onCancel }: SajuFormProps) {
       e.birthDate = 'YYYY-MM-DD 형식으로 입력해주세요';
     }
     if (form.knowsBirthTime && form.knowsExactTime && !form.birthTime) {
-      e.birthTime = '시간을 입력해주세요 (예: 14:30)';
+      e.birthTime = '시(時)를 선택해주세요';
     }
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -158,13 +173,24 @@ export function SajuForm({ onSave, onCancel }: SajuFormProps) {
 
             {form.knowsExactTime && (
               <>
-                <input
-                  type="text"
-                  value={form.birthTime}
-                  onChange={e => setForm({ ...form, birthTime: e.target.value })}
-                  className="w-full border border-gray-300 rounded px-3 py-2 text-sm outline-none focus:border-green-600"
-                  placeholder="시간을 입력해주세요 (예: 14:30)"
-                />
+                <div className="grid grid-cols-4 gap-2">
+                  {HOUR_BUTTONS.map(btn => (
+                    <button
+                      key={btn.time}
+                      type="button"
+                      onClick={() => setForm({ ...form, birthTime: btn.time })}
+                      className={`border rounded p-2 text-center transition-colors ${
+                        form.birthTime === btn.time
+                          ? 'border-green-600 bg-green-50 text-green-700 font-bold'
+                          : 'border-gray-300 text-gray-700 hover:border-green-400'
+                      }`}
+                    >
+                      <div className="text-base font-bold">{btn.hanja}</div>
+                      <div className="text-xs">{btn.korean}</div>
+                      <div className="text-xs text-gray-400">{btn.range}</div>
+                    </button>
+                  ))}
+                </div>
                 {errors.birthTime && <p className="text-red-500 text-xs mt-1">⚠ {errors.birthTime}</p>}
               </>
             )}

@@ -26,7 +26,7 @@ export default function HomePage() {
       <div className="p-4">
         <Link href="/add">
           <div className="btn-green text-center py-3 rounded-lg cursor-pointer">
-            🐰 갓생 사주 볼 사람 등록
+            🐰 갓생 사주 볼 사람 등록하기
           </div>
         </Link>
       </div>
